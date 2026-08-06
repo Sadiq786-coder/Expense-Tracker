@@ -1,7 +1,43 @@
 from expense import Expense
+import json
 
 expenses = []
+FILE_NAME = "src/data.json"
 
+def save_expenses():
+
+    expense_data = []
+
+    for expense in expenses:
+        expense_data.append(expense.to_dict())
+
+    with open(FILE_NAME, "w") as file:
+        json.dump(expense_data, file, indent=4)
+
+    print("Data saved successfully!")
+    
+def load_expenses():
+
+    try:
+
+        with open(FILE_NAME, "r") as file:
+
+            expense_data = json.load(file)
+
+            for expense in expense_data:
+
+                expense_obj = Expense(
+                    expense["expense_id"],
+                    expense["title"],
+                    expense["amount"],
+                    expense["category"]
+                )
+
+                expenses.append(expense_obj)
+
+    except FileNotFoundError:
+        pass
+        
 
 def add_expense():
 
@@ -13,7 +49,7 @@ def add_expense():
     expense = Expense(expense_id, title, amount, category)
 
     expenses.append(expense)
-
+    save_expenses()
     print("Expense added successfully!")
 
 
@@ -25,7 +61,8 @@ def view_expenses():
 
     for expense in expenses:
         expense.display_expense()
-
+    
+    
 def search_expense():
 
     expense_id = int(input("Enter Expense ID to search: "))
@@ -47,7 +84,7 @@ def delete_expense():
         if expense.expense_id == expense_id:
 
             expenses.remove(expense)
-
+            save_expenses()
             print("Expense deleted successfully!")
 
             return
@@ -68,12 +105,16 @@ def update_expense():
             expense.amount = float(input("Enter new amount: "))
             expense.category = input("Enter new category: ")
 
+            save_expenses()
+
             print("Expense updated successfully!")
 
             return
 
     print("Expense not found!")
-    
+
+load_expenses()
+
 while True:
 
     print("1. Add Expense")
@@ -101,6 +142,7 @@ while True:
         update_expense()
             
     elif choice == 6:
+        save_expenses()
         print("Thank you!")
         break
 
