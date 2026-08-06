@@ -37,13 +37,30 @@ def search_expense():
             return
 
     print("Expense not found!")
+
+def delete_expense():
+
+    expense_id = int(input("Enter Expense ID to delete: "))
+
+    for expense in expenses:
+
+        if expense.expense_id == expense_id:
+
+            expenses.remove(expense)
+
+            print("Expense deleted successfully!")
+
+            return
+
+    print("Expense not found!")
     
 while True:
 
     print("1. Add Expense")
     print("2. View Expenses")
     print("3. Search Expense")
-    print("4. Exit")
+    print("4. Delete Expense")
+    print("5. Exit")
 
     choice = int(input("Enter your choice: "))
 
@@ -57,6 +74,9 @@ while True:
         search_expense()
     
     elif choice == 4:
+        delete_expense()
+        
+    elif choice == 5:
         print("Thank you!")
         break
 
