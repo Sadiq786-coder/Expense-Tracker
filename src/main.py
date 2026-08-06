@@ -53,6 +53,26 @@ def delete_expense():
             return
 
     print("Expense not found!")
+
+def update_expense():
+
+    expense_id = int(input("Enter Expense ID to update: "))
+
+    for expense in expenses:
+
+        if expense.expense_id == expense_id:
+
+            print("Enter new details:")
+
+            expense.title = input("Enter new title: ")
+            expense.amount = float(input("Enter new amount: "))
+            expense.category = input("Enter new category: ")
+
+            print("Expense updated successfully!")
+
+            return
+
+    print("Expense not found!")
     
 while True:
 
@@ -60,7 +80,8 @@ while True:
     print("2. View Expenses")
     print("3. Search Expense")
     print("4. Delete Expense")
-    print("5. Exit")
+    print("5. Update Expense")
+    print("6. Exit")
 
     choice = int(input("Enter your choice: "))
 
@@ -75,8 +96,11 @@ while True:
     
     elif choice == 4:
         delete_expense()
-        
+    
     elif choice == 5:
+        update_expense()
+            
+    elif choice == 6:
         print("Thank you!")
         break
 
