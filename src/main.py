@@ -26,13 +26,24 @@ def view_expenses():
     for expense in expenses:
         expense.display_expense()
 
+def search_expense():
 
+    expense_id = int(input("Enter Expense ID to search: "))
+
+    for expense in expenses:
+
+        if expense.expense_id == expense_id:
+            expense.display_expense()
+            return
+
+    print("Expense not found!")
+    
 while True:
 
-    print("\n========== Expense Tracker ==========")
     print("1. Add Expense")
     print("2. View Expenses")
-    print("3. Exit")
+    print("3. Search Expense")
+    print("4. Exit")
 
     choice = int(input("Enter your choice: "))
 
@@ -43,6 +54,9 @@ while True:
         view_expenses()
 
     elif choice == 3:
+        search_expense()
+    
+    elif choice == 4:
         print("Thank you!")
         break
 
