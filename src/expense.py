@@ -6,6 +6,7 @@ class Expense:
         self.amount = amount
         self.category = category
 
+
     def display_expense(self):
 
         print("---------------------------")
@@ -13,3 +14,13 @@ class Expense:
         print("Title      :", self.title)
         print("Amount     :", self.amount)
         print("Category   :", self.category)
+
+
+    def to_dict(self):
+
+        return {
+            "expense_id": self.expense_id,
+            "title": self.title,
+            "amount": self.amount,
+            "category": self.category
+        }
