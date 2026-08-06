@@ -113,6 +113,38 @@ def update_expense():
 
     print("Expense not found!")
 
+def expense_report():
+
+    if len(expenses) == 0:
+        print("No expenses available.")
+        return
+
+    total = 0
+    categories = {}
+
+    for expense in expenses:
+
+        total += expense.amount
+
+        if expense.category in categories:
+            categories[expense.category] += expense.amount
+        else:
+            categories[expense.category] = expense.amount
+
+
+    print("\n========== Expense Report ==========")
+
+    print("Total Transactions:", len(expenses))
+
+    print("Total Expense:", total)
+
+
+    print("\nCategory Wise Report:")
+
+    for category, amount in categories.items():
+
+        print(category, ":", amount)
+        
 load_expenses()
 
 while True:
@@ -122,7 +154,8 @@ while True:
     print("3. Search Expense")
     print("4. Delete Expense")
     print("5. Update Expense")
-    print("6. Exit")
+    print("6. Expense Report")
+    print("7. Exit")
 
     choice = int(input("Enter your choice: "))
 
@@ -140,8 +173,11 @@ while True:
     
     elif choice == 5:
         update_expense()
-            
+        
     elif choice == 6:
+        expense_report()
+        
+    elif choice == 7:
         save_expenses()
         print("Thank you!")
         break
